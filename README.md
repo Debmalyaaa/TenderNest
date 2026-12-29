@@ -12,8 +12,6 @@
 
 TenderNest reads an **RFP** (a client's list of questions), finds every question in it, and drafts answers **only from your library of approved past answers**, showing where each one came from. Pricing, legal, security and unclear questions are never answered by the AI. They go to a person, who reviews them in a chat workspace and exports a clean Word or Excel response.
 
-[Open the free browser edition](https://debmalyaaa.github.io/TenderNest/) to import PDF or Word (.docx) text and match questions by keyword, review answers and export approved rows as CSV. No key is needed. The public edition keeps work in memory only. Export before refreshing or closing the tab.
-
 ## Live deployment (free tier)
 
 - **Frontend (Vercel):** [https://tender-nest.vercel.app/](https://tender-nest.vercel.app/)
@@ -21,10 +19,6 @@ TenderNest reads an **RFP** (a client's list of questions), finds every question
 - **Render Blueprint:** [render.yaml](render.yaml) (uses `$PORT`, configures CORS via `CORS_ORIGINS` / `CORS_ORIGIN_REGEX`, and recreates local `data/` folders automatically on restart)
 
 > **Free-tier note:** Render sleeps after ~15 minutes of inactivity (the first request after a break wakes it up in ~30–60 seconds) and wipes local files (`data/` SQLite, Chroma, uploads) on restart/redeploy.
-
-The public dashboard uses the local header, theme switch and review preview. Its data stays in the browser. AI, database storage and chat run only in the full app. To refresh the browser bundle after UI changes, run `npm run build` followed by `node scripts/build-browser.mjs` inside `frontend`.
-
-Browser imports use bundled PDF.js 6.5.438 and fflate 0.8.4. See [third-party licenses](docs/vendor/). Review extracted lines before matching. Scans need OCR first.
 
 TenderNest is a permitted adaptation of software by Amandeep (@AmanTechWiz). The original copyright and third-party notices remain in [LICENSE](LICENSE).
 
