@@ -20,7 +20,7 @@ The Next.js dashboard runs on [Vercel](https://tender-nest.vercel.app/). The Fas
 
 Use fictional [sample documents](sample_data/knowledge_base/) in the public demo. The backend can take time to wake up, and restarts or redeployments can erase uploads, SQLite records and the Chroma index. Export your work before leaving.
 
-Check [the live API status](https://tendernest-api.onrender.com/health) before testing. The flags report configuration, not successful model calls. If `embeddings_configured` is false, answer matching may be unavailable. The local setup below supports MiniLM for document search.
+Check [the live API status](https://tendernest-api.onrender.com/health) before testing. The flags report configuration, not successful model calls. Document search defaults to MiniLM on the backend. Render runs a sample embedding at startup when using MiniLM. The first startup can take longer while the model downloads.
 
 ## Windows quick start
 
@@ -197,4 +197,4 @@ TenderNest is a permitted adaptation of software by Amandeep (@AmanTechWiz). The
 
 ## License
 
-**All rights reserved.** TenderNest is not open source. You may not use, copy, modify, deploy or distribute any part of it without written permission from the owner. To ask, contact [@AmanTechWiz](https://github.com/AmanTechWiz). See [LICENSE](LICENSE). Third-party components keep their own licences (see Credits).
+**All rights reserved.** TenderNest is not open source. You may not use, copy, modify, deploy or distribute any part of it without written permission from the owner. See [LICENSE](LICENSE). Third-party components keep their own licences (see Credits).

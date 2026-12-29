@@ -99,7 +99,7 @@ class Settings:
     @property
     def embeddings_configured(self) -> bool:
         """True when everything needed to call the embedding model is set."""
-        return (
+        return self.embedding_model == "local/minilm" or (
             self.embedding_key != ""
             and self.embedding_base_url != ""
             and self.embedding_model != ""
@@ -117,7 +117,7 @@ def get_settings() -> Settings:
         ai_model=ai_model,
         # Fallbacks: fast model -> smart model, embedding URL/key -> chat URL/key.
         ai_model_fast=read_text("AI_MODEL_FAST", ai_model),
-        embedding_model=read_text("EMBEDDING_MODEL"),
+        embedding_model=read_text("EMBEDDING_MODEL", "local/minilm"),
         embedding_base_url=read_text("EMBEDDING_BASE_URL", base_url),
         embedding_key=read_text("EMBEDDING_KEY", ai_key),
         database_url=read_text("DATABASE_URL", f"sqlite:///{APP_DB_PATH}"),

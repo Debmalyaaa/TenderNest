@@ -18,7 +18,7 @@ services:
         sync: false
       - key: AI_MODEL_FAST
         sync: false
-      # Embeddings (leave blank to fall back to BASE_URL / AI_KEY where supported)
+      # An empty model selects local MiniLM. Remote models can reuse BASE_URL and AI_KEY.
       - key: EMBEDDING_MODEL
         sync: false
       - key: EMBEDDING_BASE_URL

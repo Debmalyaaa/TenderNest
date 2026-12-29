@@ -1,4 +1,5 @@
 """Builds the FastAPI app."""
+import os
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
@@ -8,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import CHROMA_DIR, DATA_DIR, EXPORTS_DIR, UPLOADS_DIR, get_settings
 from app.database import create_tables
 from app.routers import chat, export, health, knowledge_base, questions, rfps, sources, usage
-from app.services.ai_client import setup_llm_cache
+from app.services.ai_client import get_embeddings, setup_llm_cache
 from app.services.kb_import_service import mark_stuck_kb_documents_as_failed
 from app.services.pipeline_service import mark_stuck_rfps_as_failed
 
@@ -22,6 +23,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     setup_llm_cache()
     mark_stuck_rfps_as_failed()
     mark_stuck_kb_documents_as_failed()
+    # Verify the local model once before Render sends traffic to a new instance.
+    if os.getenv("RENDER") == "true" and get_settings().embedding_model == "local/minilm":
+        vector = get_embeddings().embed_query("TenderNest startup check")
+        if len(vector) != 384 or not any(vector):
+            raise RuntimeError("MiniLM failed its startup check")
     yield
 
 

@@ -45,3 +45,19 @@ def test_setup_llm_cache_does_not_crash_without_keys(monkeypatch) -> None:
     settings.enable_llm_cache = False
     monkeypatch.setattr(ai_client, "get_settings", lambda: settings)
     ai_client.setup_llm_cache()
+
+
+def test_default_embeddings_do_not_require_provider_credentials(monkeypatch):
+    from app.config import get_settings
+
+    for key in ("AI_KEY", "BASE_URL", "EMBEDDING_KEY", "EMBEDDING_BASE_URL"):
+        monkeypatch.setenv(key, "")
+    for value in ("", "  ", "local/minilm"):
+        monkeypatch.setenv("EMBEDDING_MODEL", value)
+        settings = get_settings()
+        assert settings.embedding_model == "local/minilm"
+        assert settings.embeddings_configured
+    monkeypatch.setenv("EMBEDDING_MODEL", "remote-model")
+    settings = get_settings()
+    assert settings.embedding_model == "remote-model"
+    assert not settings.embeddings_configured

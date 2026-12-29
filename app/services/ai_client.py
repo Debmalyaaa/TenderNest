@@ -1,6 +1,7 @@
 """The only file that creates AI models. Everything else calls these functions."""
 import logging
 from functools import lru_cache
+from threading import Lock
 
 from langchain_core.embeddings import Embeddings
 
@@ -8,7 +9,7 @@ from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.outputs import LLMResult
 from langchain_community.cache import SQLiteCache
 from langchain_core.globals import set_llm_cache
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.language_models import BaseChatModel
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 from app.config import LLM_CACHE_DB_PATH, get_settings
@@ -53,7 +54,7 @@ class UsageLogger(BaseCallbackHandler):
             logger.exception("Could not save AI usage")
 
 
-def get_chat_model(fast: bool = False) -> ChatOpenAI | ChatGoogleGenerativeAI:
+def get_chat_model(fast: bool = False) -> BaseChatModel:
     """Return the smart model, or the cheaper fast model when fast=True."""
     settings = get_settings()
     if settings.ai_key == "":
@@ -72,6 +73,8 @@ def get_chat_model(fast: bool = False) -> ChatOpenAI | ChatGoogleGenerativeAI:
         # Gemini (dev Mac only): its OpenAI-compatible endpoint drops the "thought
         # signature" Gemini requires on tool calls, which breaks the chat agent.
         # LangChain's own Gemini client keeps it. Every other provider uses ChatOpenAI.
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
         return ChatGoogleGenerativeAI(
             model=model_name,
             google_api_key=settings.ai_key,
@@ -98,9 +101,12 @@ class LocalMiniLM(Embeddings):
     def __init__(self):
         from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
         self.model = DefaultEmbeddingFunction()
+        self._lock = Lock()
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return [vector.tolist() for vector in self.model(texts)] if texts else []
+        # Keep inference memory bounded on small hosts, even for parallel imports.
+        with self._lock:
+            return [self.model([text])[0].tolist() for text in texts]
 
     def embed_query(self, text: str) -> list[float]:
         return self.embed_documents([text])[0]
