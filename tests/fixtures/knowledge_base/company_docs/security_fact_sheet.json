@@ -1,0 +1,27 @@
+{
+  "title": "Security Fact Sheet",
+  "category": "security",
+  "date": "2025-06-01",
+  "sections": [
+    {
+      "heading": "Certifications",
+      "text": "ABC Technologies holds ISO 27001 and SOC 2 Type II certifications. Both are audited every year by independent external auditors. Certificates and audit summaries are shared under NDA."
+    },
+    {
+      "heading": "Data encryption",
+      "text": "Data at rest is encrypted with AES-256 and data in transit is protected with TLS 1.2 or higher. Encryption keys are kept in a hardware-backed key management service and rotated every 12 months."
+    },
+    {
+      "heading": "Access control",
+      "text": "Access is based on roles and least privilege, and it is reviewed every quarter. Multi-factor authentication is mandatory for remote and privileged access. Privileged sessions are recorded and access is removed within 24 hours when someone leaves a project."
+    },
+    {
+      "heading": "Data residency",
+      "text": "Customer data is stored and processed in data centres in India, located in Mumbai and Pune. Data is not moved outside India without the client's written approval."
+    },
+    {
+      "heading": "Incident response",
+      "text": "A security operations team monitors systems 24x7. When an incident that affects client data is confirmed, we notify the client within 4 hours and deliver a written root cause report within 5 working days."
+    }
+  ]
+}

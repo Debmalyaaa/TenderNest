@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets and runtime data
+.env
+data/
+
+# Node / frontend
+node_modules/
+frontend/node_modules
+frontend/.next
+.next/
+
+# macOS
+.DS_Store

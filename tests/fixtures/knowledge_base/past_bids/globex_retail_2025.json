@@ -1,0 +1,128 @@
+{
+  "client": "Globex Retail",
+  "client_aliases": ["Globex Retail", "Globex"],
+  "industry": "retail",
+  "date": "2025-05-20",
+  "approver": "Rahul Menon (Senior Bid Manager)",
+  "items": [
+    {
+      "section": "1",
+      "question": "Tell us about your company and your experience with retail clients.",
+      "answer": "ABC Technologies is an IT services company founded in 2008, with its headquarters in Pune and about 4,200 employees. For retail and e-commerce clients we build commerce platforms, manage supply chain systems and run store IT operations. Our teams have worked with retailers for over 10 years.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "2",
+      "question": "Explain your methodology for delivering and releasing software.",
+      "answer": "Work is planned in two-week agile sprints and each sprint ends with a working demo for the business team. Production support and releases follow ITIL change management, with release windows planned around the retail trading calendar. Status is reported weekly and reviewed with the client every month.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "3",
+      "question": "How is your team organised, and what happens if a team member leaves?",
+      "answer": "A Delivery Manager and a Technical Architect lead each engagement, supported by workstream leads, developers and testers. We maintain a trained bench, and replacements for a departing engineer start within 10 working days. Handover notes are required before any team member rolls off.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "4",
+      "question": "What hours of support do you provide and who do we escalate to?",
+      "answer": "We provide 24x7 support for P1 and P2 incidents, and 9:00 to 18:00 IST support for P3 and P4 requests on working days. Escalation runs from L1 to L2, then the Delivery Manager, then the Head of Delivery.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "5",
+      "question": "What uptime and incident response commitments do you make?",
+      "answer": "Our standard commitment is 99.9% monthly availability. We respond to P1 incidents within 15 minutes and resolve them within 4 hours, and respond to P2 incidents within 30 minutes and resolve them within 8 hours. Service credits apply for missed targets.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "6",
+      "question": "How often do you take backups of our data?",
+      "answer": "Daily incremental backups and weekly full backups are taken for all managed systems. Daily backups are stored for 35 days and monthly backups for 12 months. A restore test is carried out each quarter to prove the backups work.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "7",
+      "question": "What is your disaster recovery capability? Give RTO and RPO figures.",
+      "answer": "We design for a recovery time of 4 hours and a recovery point of 15 minutes. Data is replicated continuously to a secondary site, and we test failover twice a year. For retail platforms we also plan a DR test outside the peak trading season.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "8",
+      "question": "Describe the encryption used to protect customer and payment data.",
+      "answer": "Stored data is encrypted with AES-256 and data moving across networks uses TLS 1.2 or higher. Keys are kept in a hardware-backed key management service and rotated every 12 months. Payment card data is handled only in systems that are separated from the rest of the environment.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "9",
+      "question": "What controls do you use to manage who can access our systems?",
+      "answer": "Access follows the least-privilege principle with role-based permissions that are reviewed every quarter. Multi-factor authentication is required for remote and privileged accounts, and privileged sessions are recorded. Access is revoked within 24 hours of a person leaving the project.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "10",
+      "question": "Please list your certifications and compliance standards.",
+      "answer": "ABC Technologies holds ISO 27001 and SOC 2 Type II certifications, and both are audited every year by independent auditors. For retail clients that handle card data, we also support PCI DSS compliance of the systems we manage. Certificates are provided under NDA.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "11",
+      "question": "Can you confirm where our data will be kept and processed?",
+      "answer": "Customer data is stored and processed in Indian data centres in Mumbai and Pune. We do not move data outside India without written approval from the client. If the client needs a region outside India, this is reviewed as a separate commitment.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "12",
+      "question": "What is your process when a security incident happens?",
+      "answer": "Our security operations team monitors systems 24x7 and works to a written plan that covers detection, containment, investigation and recovery. We inform the client within 4 hours after an incident that affects their data is confirmed. A full root cause report follows within 5 working days.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "13",
+      "question": "How would you take over our existing services and get the team started?",
+      "answer": "We run an 8-week transition that moves through discovery, knowledge transfer, shadow support and reverse shadow. A runbook is written for each system, and go-live is approved at a readiness review. We avoid starting the cutover during the festival sale season.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "14",
+      "question": "Do you have references from other retail or e-commerce customers?",
+      "answer": "We can provide references from retail and e-commerce customers for platform builds and managed operations. Reference calls are arranged by our Bid Manager after the shortlisting stage, with the client's consent. Contact details are shared on request.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "15",
+      "question": "What are the costs of your proposal, including licences, services and rates?",
+      "answer": "The proposal for Globex Retail is a fixed price of INR 2.9 crore for the first year, plus INR 35 lakh per year for managed support. Change requests are charged at INR 1,300 per hour for senior engineers and INR 850 per hour for engineers. Prices exclude GST and are valid for 60 days.",
+      "category": "pricing",
+      "client_specific": true
+    },
+    {
+      "section": "16",
+      "question": "What liability and warranty terms will apply to this contract?",
+      "answer": "Our liability for Globex Retail is capped at 100% of the annual contract value, and the cap is 150% for data protection breaches. We give a 90-day warranty on delivered software and fix defects at no extra charge during that time. Indirect losses such as lost sales are excluded.",
+      "category": "legal",
+      "client_specific": true
+    },
+    {
+      "section": "17",
+      "question": "How does your solution connect to our e-commerce and inventory systems?",
+      "answer": "For Globex Retail we connected the solution to their e-commerce storefront and warehouse inventory system through REST APIs and a message queue. Stock levels are synchronised every 5 minutes. The integration was load tested for the festival sale peak.",
+      "category": "general",
+      "client_specific": true
+    }
+  ]
+}

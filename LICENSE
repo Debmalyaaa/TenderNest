@@ -1,0 +1,26 @@
+Copyright (c) 2026 Amandeep (GitHub: AmanTechWiz). All rights reserved.
+
+TenderNest, including its source code, documentation, designs, sample documents,
+images and other files in this repository (the "Software"), is proprietary.
+
+No licence is granted. Without prior written permission from the copyright
+holder, you may not use, copy, modify, merge, publish, distribute, sublicense,
+sell, deploy or host the Software, or create derivative works from it, in whole
+or in part.
+
+Permission is granted to the members of the author's course project team to
+clone, run and study the Software for learning and for the course submission.
+No other use is permitted.
+
+Viewing the source code on GitHub does not give you any right to use it.
+To ask for permission, contact the copyright holder through
+https://github.com/AmanTechWiz.
+
+Third-party components keep their own licences. Code copied from Rare UI
+(frontend/src/components/ui/ai-status.tsx and animated-counter.tsx) remains
+under its original licence, and open-source dependencies are used under their
+respective licences. This notice does not change those licences.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

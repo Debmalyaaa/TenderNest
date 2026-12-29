@@ -1,0 +1,740 @@
+{
+  "hsbc_rfp.docx": [
+    {
+      "question_number": "1.1",
+      "text": "Please give a short overview of your company, its size and your experience in banking IT services.",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "1.2",
+      "text": "Please provide customer references from similar projects.",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "1.3",
+      "text": "Do you provide on-site crèche facilities for the staff who will work on our account?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "2.1",
+      "text": "Describe the delivery methodology you will use for this engagement.",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "2.2",
+      "text": "How would you structure the team for a 24x7 core banking support desk for a bank of HSBC's size?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "2.3",
+      "text": "How do you manage staff attrition on a large bank account, and how quickly are leavers replaced?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "2.4",
+      "text": "What are your support hours and how do you escalate issues?",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "2.5",
+      "text": "How often will HSBC receive status reports, and which governance meetings will take place?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "3.1",
+      "text": "How often do you back up our data and for how long are the backups kept?",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "3.2",
+      "text": "How often can disaster recovery drills be run together with HSBC, and how are they planned?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "3.3",
+      "text": "What recovery time and recovery point objectives can you offer for the core banking payments platform?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "3.4",
+      "text": "Will you commit to 99.99% uptime with service credits?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "4.1",
+      "text": "Will all HSBC data be stored and processed only in the United Kingdom, and are any sub-processors located outside it?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "4.2",
+      "text": "Describe your roadmap for adopting quantum-safe cryptography.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "5.1",
+      "text": "What onboarding timeline do you propose for taking over an application estate of the size HSBC runs?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "5.2",
+      "text": "Provide your annual fee for application support and managed services for the core banking platform.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "5.3",
+      "text": "Will you accept unlimited liability for data breaches caused by your staff?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "5.4",
+      "text": "Will your data centres be carbon neutral by 2027?",
+      "intended_route": "review_no_match"
+    }
+  ],
+  "hsbc_rfp.pdf": [
+    {
+      "question_number": "1.1",
+      "text": "Please give a short overview of your company, its size and your experience in banking IT services.",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "1.2",
+      "text": "Please provide customer references from similar projects.",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "1.3",
+      "text": "Do you provide on-site crèche facilities for the staff who will work on our account?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "2.1",
+      "text": "Describe the delivery methodology you will use for this engagement.",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "2.2",
+      "text": "How would you structure the team for a 24x7 core banking support desk for a bank of HSBC's size?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "2.3",
+      "text": "How do you manage staff attrition on a large bank account, and how quickly are leavers replaced?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "2.4",
+      "text": "What are your support hours and how do you escalate issues?",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "2.5",
+      "text": "How often will HSBC receive status reports, and which governance meetings will take place?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "3.1",
+      "text": "How often do you back up our data and for how long are the backups kept?",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "3.2",
+      "text": "How often can disaster recovery drills be run together with HSBC, and how are they planned?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "3.3",
+      "text": "What recovery time and recovery point objectives can you offer for the core banking payments platform?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "3.4",
+      "text": "Will you commit to 99.99% uptime with service credits?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "4.1",
+      "text": "Will all HSBC data be stored and processed only in the United Kingdom, and are any sub-processors located outside it?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "4.2",
+      "text": "Describe your roadmap for adopting quantum-safe cryptography.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "5.1",
+      "text": "What onboarding timeline do you propose for taking over an application estate of the size HSBC runs?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "5.2",
+      "text": "Provide your annual fee for application support and managed services for the core banking platform.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "5.3",
+      "text": "Will you accept unlimited liability for data breaches caused by your staff?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "5.4",
+      "text": "Will your data centres be carbon neutral by 2027?",
+      "intended_route": "review_no_match"
+    }
+  ],
+  "small_test_rfp.docx": [
+    {
+      "question_number": "1",
+      "text": "Please give a short overview of your company and your experience in banking IT services.",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "2",
+      "text": "How often do you back up our data and for how long are the backups kept?",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "3",
+      "text": "What are your support hours and how do you escalate issues?",
+      "intended_route": "reuse"
+    },
+    {
+      "question_number": "4",
+      "text": "How often can disaster recovery drills be run together with us?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "5",
+      "text": "What onboarding timeline do you propose for a bank of our size?",
+      "intended_route": "draft"
+    },
+    {
+      "question_number": "6",
+      "text": "Provide your annual fee for application support and managed services.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "7",
+      "text": "Will you accept unlimited liability for data breaches caused by your staff?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "8",
+      "text": "Will you commit to 99.99% uptime with service credits?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "9",
+      "text": "Describe your roadmap for adopting quantum-safe cryptography.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "10",
+      "text": "Do you provide on-site crèche facilities for the staff who work on our account?",
+      "intended_route": "review_no_match"
+    }
+  ],
+  "large_test_rfp.docx": [
+    {
+      "question_number": "1.1",
+      "text": "Give a short introduction to your company and your history in banking technology.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "1.2",
+      "text": "Provide your annual fee for running the digital banking platform.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "1.3",
+      "text": "How big is your organisation, and how many banking clients do you serve today?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "1.4",
+      "text": "Summarise your experience delivering IT services to banks.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "1.5",
+      "text": "Do you provide on-site crèche facilities for the staff on our account?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "1.6",
+      "text": "Which banking domains has your company worked in so far?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "1.7",
+      "text": "What is your rate card for additional developers?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "1.8",
+      "text": "Please describe the company profile you would like us to consider.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "1.9",
+      "text": "Describe your roadmap for quantum-safe cryptography.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "1.10",
+      "text": "Describe the project delivery approach you would use for us.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "2.1",
+      "text": "Which methodology will you follow to deliver and release changes?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "2.2",
+      "text": "Give the total contract value for a five-year term.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "2.3",
+      "text": "How do you plan sprints, releases and sign-offs with the client?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "2.4",
+      "text": "Explain how your delivery methodology keeps projects on time.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "2.5",
+      "text": "Will your data centres be carbon neutral by 2027?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "2.6",
+      "text": "How will you report progress and hold governance meetings with us?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "2.7",
+      "text": "Do you offer volume discounts if we add more applications?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "2.8",
+      "text": "How will the team for this engagement be structured?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "2.9",
+      "text": "What is your policy on staff volunteering days?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "2.10",
+      "text": "List the roles in your proposed staffing model.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "3.1",
+      "text": "What happens when a key team member resigns during the contract?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "3.2",
+      "text": "What are your unit prices for each support ticket?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "3.3",
+      "text": "How do you control attrition and replace leavers quickly?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "3.4",
+      "text": "Who will lead the account and who reports to them?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "3.5",
+      "text": "Do you sponsor any sports teams?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "3.6",
+      "text": "During which hours is support available?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "3.7",
+      "text": "Please state your limitation of liability.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "3.8",
+      "text": "Describe your escalation path when an issue is not solved in time.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "3.9",
+      "text": "How many electric vehicles are in your company car fleet?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "3.10",
+      "text": "Who do we contact first, and who after that, for a serious incident?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "4.1",
+      "text": "What is the support model outside normal office hours?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "4.2",
+      "text": "Will you accept unlimited liability for data breaches?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "4.3",
+      "text": "How do you prioritise incidents and agree response times?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "4.4",
+      "text": "How often do you take backups of our data?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "4.5",
+      "text": "Describe your plans for opening a new office in Nairobi.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "4.6",
+      "text": "For how long do you keep backup copies?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "4.7",
+      "text": "What indemnity terms do you offer for intellectual property claims?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "4.8",
+      "text": "Describe your backup schedule for production databases.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "4.9",
+      "text": "Which languages is your staff handbook available in?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "4.10",
+      "text": "Where are backups stored, and how are restores tested?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "5.1",
+      "text": "What is your disaster recovery plan for the platform?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "5.2",
+      "text": "Under what conditions can either party terminate the contract?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "5.3",
+      "text": "State the recovery time and recovery point objectives you can meet.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "5.4",
+      "text": "How often do you run disaster recovery drills?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "5.5",
+      "text": "Do you run an internship programme for university students?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "5.6",
+      "text": "Describe how services fail over to the recovery site.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "5.7",
+      "text": "Do you accept our standard warranty terms without change?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "5.8",
+      "text": "What standard service levels do you offer for availability and response?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "5.9",
+      "text": "How do you use generative AI to write marketing material?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "5.10",
+      "text": "Describe the service level agreement you propose for this contract.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "6.1",
+      "text": "How are service level breaches reported and reviewed?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "6.2",
+      "text": "How do you encrypt customer data at rest and in transit?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "6.3",
+      "text": "Explain how your service levels are measured each month.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "6.4",
+      "text": "Describe your plan for taking over our existing services.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "6.5",
+      "text": "What is your paper recycling policy?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "6.6",
+      "text": "How will you onboard your team during the transition?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "6.7",
+      "text": "Describe how access to our systems and data is controlled.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "6.8",
+      "text": "How long will the transition take and what are its main steps?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "6.9",
+      "text": "Describe the art displayed in your head office.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "6.10",
+      "text": "How do you reduce risk while taking over a live system?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "7.1",
+      "text": "How do you capture knowledge from the outgoing team?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "7.2",
+      "text": "Which security certifications does your organisation hold?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "7.3",
+      "text": "Can you provide references from similar banking customers?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "7.4",
+      "text": "Share customer references for projects of a comparable size.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "7.5",
+      "text": "Do you offer a loyalty scheme for long-term clients?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "7.6",
+      "text": "Which clients would be willing to speak about your work?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "7.7",
+      "text": "In which country will our data be stored and processed?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "7.8",
+      "text": "Give examples of comparable projects you have completed.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "7.9",
+      "text": "What is your company's position on four-day working weeks?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "7.10",
+      "text": "How do you manage continuous improvement during the contract?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "8.1",
+      "text": "How do you handle change requests during the contract?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "8.2",
+      "text": "Describe your process for responding to a security incident.",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "8.3",
+      "text": "Describe how knowledge is shared inside your delivery team.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "8.4",
+      "text": "What tools do you use for tracking tasks and incidents?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "8.5",
+      "text": "Describe your partnership with any space agency.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "8.6",
+      "text": "How do you train new team members who join the account?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "8.7",
+      "text": "Will you guarantee 99.99% availability with service credits?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "8.8",
+      "text": "How do you keep documentation current during the contract?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "8.9",
+      "text": "Which charities does your company support?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "8.10",
+      "text": "Describe the quality checks you run before each release.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "9.1",
+      "text": "What reports will we receive each month?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "9.2",
+      "text": "Will you commit to a dedicated on-site team for the whole contract?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "9.3",
+      "text": "How do you gather feedback from the client and act on it?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "9.4",
+      "text": "How do you plan capacity for expected growth in usage?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "9.5",
+      "text": "Do you operate a company cafeteria with vegan options?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "9.6",
+      "text": "Describe how you handle planned maintenance windows.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "9.7",
+      "text": "Can you commit to a four-hour recovery time for every system?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "9.8",
+      "text": "How do you manage problems that keep coming back?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "9.9",
+      "text": "What is your policy on pets in the office?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "9.10",
+      "text": "Describe your approach to testing before go-live.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "10.1",
+      "text": "How do you support the client's internal audit teams?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "10.2",
+      "text": "Will you guarantee zero staff attrition on our account?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "10.3",
+      "text": "Describe how you work with the client's other vendors.",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "10.4",
+      "text": "Which time zones does your delivery team cover?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "10.5",
+      "text": "Describe your plans for a metaverse banking branch.",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "10.6",
+      "text": "How do you onboard the client's staff onto your service tools?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "10.7",
+      "text": "Do you commit to meeting any new regulation at no extra cost?",
+      "intended_route": "review_sensitive"
+    },
+    {
+      "question_number": "10.8",
+      "text": "How are risks logged, owned and reviewed?",
+      "intended_route": "reuse_or_draft"
+    },
+    {
+      "question_number": "10.9",
+      "text": "How do you celebrate your company anniversary?",
+      "intended_route": "review_no_match"
+    },
+    {
+      "question_number": "10.10",
+      "text": "How do you measure customer satisfaction with your service?",
+      "intended_route": "reuse_or_draft"
+    }
+  ]
+}

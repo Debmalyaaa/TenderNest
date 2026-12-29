@@ -1,0 +1,27 @@
+{
+  "title": "Delivery Methodology",
+  "category": "general",
+  "date": "2025-06-01",
+  "sections": [
+    {
+      "heading": "Agile delivery",
+      "text": "We deliver in two-week agile sprints. Each sprint ends with a review and demo for the client, and a release plan is agreed at the start of the engagement."
+    },
+    {
+      "heading": "Operations and support",
+      "text": "Run and support work follows ITIL practices for incident, change and problem management."
+    },
+    {
+      "heading": "Team structure",
+      "text": "Each engagement has a Delivery Manager, a Technical Architect, workstream leads, developers and testers. The Delivery Manager is the single point of accountability for the account."
+    },
+    {
+      "heading": "Transition and onboarding",
+      "text": "Transition takes about 8 weeks in four stages: discovery, knowledge transfer, shadow support and reverse shadow. A runbook is written for each application and a go-live readiness review is held before we take over."
+    },
+    {
+      "heading": "Governance and reporting",
+      "text": "The client receives a weekly status report and takes part in a monthly steering committee. Risks and dependencies are tracked in a shared log."
+    }
+  ]
+}

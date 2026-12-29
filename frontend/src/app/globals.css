@@ -1,0 +1,415 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-overused-grotesk);
+  --font-mono: var(--font-fragment-mono);
+  --font-heading: var(--font-overused-grotesk);
+  --shadow-card: var(--card-shadow);
+  --shadow-raised: var(--raised-shadow);
+  --shadow-button: var(--button-shadow);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* TenderNest brand system: "the bid desk".
+   - Surfaces: warm paper, like a printed tender document. Kept close to neutral so status colours read clearly.
+   - Ink: near-black text in three roles (foreground, muted-foreground, and borders at ~10% ink).
+   - Accent: "pilot cobalt", the mascot's cap colour, used rarely: the main action, focus and selection.
+   - Shape: 10px base radius, hairline borders, small neutral shadows. No glows, no gradients between hues.
+   The --accent-hue, --paper-chroma and --radius values can be tuned live with the DialKit panel in development. */
+:root {
+  --accent-hue: 264;
+  --paper-hue: 85;
+  --paper-chroma: 0.006;
+  --background: oklch(0.975 var(--paper-chroma) var(--paper-hue));
+  --foreground: oklch(0.2 0.008 var(--paper-hue));
+  --card: oklch(0.993 calc(var(--paper-chroma) * 0.5) var(--paper-hue));
+  --card-foreground: oklch(0.2 0.008 var(--paper-hue));
+  --popover: oklch(0.995 calc(var(--paper-chroma) * 0.5) var(--paper-hue));
+  --popover-foreground: oklch(0.2 0.008 var(--paper-hue));
+  --primary: oklch(0.5 0.19 var(--accent-hue));
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.948 var(--paper-chroma) var(--paper-hue));
+  --secondary-foreground: oklch(0.22 0.008 var(--paper-hue));
+  --muted: oklch(0.948 var(--paper-chroma) var(--paper-hue));
+  --muted-foreground: oklch(0.49 0.01 var(--paper-hue));
+  --accent: oklch(0.94 calc(var(--paper-chroma) * 1.4) var(--paper-hue));
+  --accent-foreground: oklch(0.2 0.008 var(--paper-hue));
+  --destructive: oklch(0.56 0.21 27);
+  --border: oklch(0.2 0.01 var(--paper-hue) / 10%);
+  --input: oklch(0.2 0.01 var(--paper-hue) / 16%);
+  --ring: oklch(0.6 0.15 var(--accent-hue));
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.962 var(--paper-chroma) var(--paper-hue));
+  --sidebar-foreground: oklch(0.2 0.008 var(--paper-hue));
+  --sidebar-primary: oklch(0.5 0.19 var(--accent-hue));
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.93 calc(var(--paper-chroma) * 1.4) var(--paper-hue));
+  --sidebar-accent-foreground: oklch(0.2 0.008 var(--paper-hue));
+  --sidebar-border: oklch(0.2 0.01 var(--paper-hue) / 9%);
+  --sidebar-ring: oklch(0.6 0.15 var(--accent-hue));
+  --card-shadow: 0 1px 2px rgb(30 26 18 / 0.05);
+  --raised-shadow: 0 1px 2px rgb(30 26 18 / 0.05), 0 12px 32px -16px rgb(30 26 18 / 0.18);
+  --button-shadow: 0 1px 1px rgb(30 26 18 / 0.12);
+}
+
+.dark {
+  --background: oklch(0.165 0.004 var(--paper-hue));
+  --foreground: oklch(0.95 0.004 var(--paper-hue));
+  --card: oklch(0.198 0.004 var(--paper-hue));
+  --card-foreground: oklch(0.95 0.004 var(--paper-hue));
+  --popover: oklch(0.21 0.004 var(--paper-hue));
+  --popover-foreground: oklch(0.95 0.004 var(--paper-hue));
+  --primary: oklch(0.74 0.12 var(--accent-hue));
+  --primary-foreground: oklch(0.17 0.02 var(--accent-hue));
+  --secondary: oklch(0.24 0.004 var(--paper-hue));
+  --secondary-foreground: oklch(0.95 0.004 var(--paper-hue));
+  --muted: oklch(0.24 0.004 var(--paper-hue));
+  --muted-foreground: oklch(0.7 0.008 var(--paper-hue));
+  --accent: oklch(0.255 0.006 var(--paper-hue));
+  --accent-foreground: oklch(0.95 0.004 var(--paper-hue));
+  --destructive: oklch(0.7 0.18 22);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.74 0.12 var(--accent-hue));
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.15 0.004 var(--paper-hue));
+  --sidebar-foreground: oklch(0.95 0.004 var(--paper-hue));
+  --sidebar-primary: oklch(0.74 0.12 var(--accent-hue));
+  --sidebar-primary-foreground: oklch(0.17 0.02 var(--accent-hue));
+  --sidebar-accent: oklch(0.23 0.005 var(--paper-hue));
+  --sidebar-accent-foreground: oklch(0.95 0.004 var(--paper-hue));
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-ring: oklch(0.74 0.12 var(--accent-hue));
+  /* Dark mode gets depth from surface steps and hairlines, not shadows. */
+  --card-shadow: 0 0 0 0 transparent;
+  --raised-shadow: 0 0 0 1px rgb(255 255 255 / 0.04), 0 16px 40px -20px rgb(0 0 0 / 0.6);
+  --button-shadow: 0 0 0 0 transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    font-optical-sizing: auto;
+  }
+  body {
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  [role="radio"],
+  [role="checkbox"],
+  [role="menuitem"],
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/* "Thinking…" text shimmer. Pure CSS version of the TextShimmer effect from Motion Primitives
+   (https://motion-primitives.com/docs/text-shimmer): a bright band slides across clipped text. */
+.text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--muted-foreground) 40%,
+    var(--foreground) 50%,
+    var(--muted-foreground) 60%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-shimmer 2.2s linear infinite;
+}
+
+@keyframes text-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+/* The mascot (components/common/Mascot.tsx). Idle: a blink every few seconds.
+   Thinking: the eyes scan left and right in whole-pixel steps and the antenna light pulses. */
+.mascot-eyes,
+.mascot-antenna {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mascot-idle .mascot-eyes {
+  animation: mascot-blink 4.8s infinite;
+}
+.mascot-thinking .mascot-eyes {
+  animation: mascot-scan 1.6s steps(1, end) infinite;
+}
+.mascot-thinking .mascot-antenna {
+  animation: mascot-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes mascot-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.15);
+  }
+}
+
+/* One unit is one pixel of the 16x16 grid. */
+@keyframes mascot-scan {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1px);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  75% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes mascot-pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* While a reply streams in, each new paragraph or list item fades in,
+   and a caret blinks after the last word. */
+.streaming-text > *,
+.streaming-text li {
+  animation: stream-fade-in 300ms ease-out;
+}
+
+.streaming-text > :last-child:not(ul, ol)::after,
+.streaming-text > :is(ul, ol):last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: var(--primary);
+  animation: caret-blink 1s steps(2, start) infinite;
+}
+
+@keyframes stream-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Markdown in assistant replies: calm spacing, no heavy styling. */
+.chat-markdown > * + * {
+  margin-top: 0.75em;
+}
+.chat-markdown ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.chat-markdown ol {
+  list-style: decimal;
+  padding-left: 1.25em;
+}
+.chat-markdown li + li {
+  margin-top: 0.25em;
+}
+.chat-markdown strong {
+  font-weight: 600;
+}
+.chat-markdown blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 0.9em;
+  color: var(--muted-foreground);
+}
+.chat-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+.chat-markdown a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Lively icons. Every icon inside a button, link, menu item or tab plays its own little move when you
+   hover it (lucide puts a class like "lucide-upload" on each svg). No component needs to change.
+   The motion plays once per hover; nothing loops. */
+@keyframes icon-pop {
+  40% { transform: scale(1.22) rotate(-8deg); }
+}
+@keyframes icon-hop {
+  30% { transform: translateY(-4px); }
+  55% { transform: translateY(0); }
+  75% { transform: translateY(-2px); }
+}
+@keyframes icon-drop {
+  35% { transform: translateY(4px); }
+  60% { transform: translateY(-1px); }
+}
+@keyframes icon-shake {
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(5deg); }
+}
+@keyframes icon-write {
+  25% { transform: translate(2px, -2px) rotate(8deg); }
+  50% { transform: translate(-1px, 1px) rotate(-6deg); }
+  75% { transform: translate(1px, -1px) rotate(4deg); }
+}
+@keyframes icon-tilt {
+  35% { transform: rotate(-12deg) scale(1.12); }
+  70% { transform: rotate(6deg) scale(1.05); }
+}
+@keyframes icon-nudge-left {
+  40% { transform: translateX(-4px); }
+}
+@keyframes icon-nudge-right {
+  40% { transform: translateX(4px); }
+}
+@keyframes icon-nudge-up {
+  40% { transform: translateY(-4px); }
+}
+@keyframes icon-nudge-down {
+  40% { transform: translateY(3px); }
+}
+@keyframes icon-spin-turn {
+  to { transform: rotate(180deg) scale(1.1); }
+}
+@keyframes icon-dots {
+  30% { transform: scaleX(1.3); }
+  60% { transform: scaleX(0.9); }
+}
+
+/* :where() keeps this default weaker than the per-icon rules below. */
+:where(button, a, [role="menuitem"], [role="tab"], [role="checkbox"]):hover svg.lucide:where(:not(.animate-spin)) {
+  animation: icon-pop 0.5s ease-out;
+}
+:is(button, a, [role="menuitem"], [role="tab"]):hover svg.lucide-upload,
+:is(button, a, [role="menuitem"], [role="tab"]):hover svg.lucide-file-plus {
+  animation: icon-hop 0.6s ease-out;
+}
+:is(button, a, [role="menuitem"]):hover svg.lucide-download {
+  animation: icon-drop 0.6s ease-out;
+}
+:is(button, a, [role="menuitem"]):hover :is(svg.lucide-trash-2, svg.lucide-trash) {
+  animation: icon-shake 0.6s ease-in-out;
+}
+:is(button, a, [role="menuitem"]):hover svg.lucide-pencil {
+  animation: icon-write 0.6s ease-in-out;
+}
+:is(button, a, [role="menuitem"]):hover :is(svg.lucide-library, svg.lucide-file-text, svg.lucide-file-question) {
+  animation: icon-tilt 0.6s ease-in-out;
+}
+:is(button, a):hover svg.lucide-arrow-left {
+  animation: icon-nudge-left 0.5s ease-out;
+}
+:is(button, a):hover :is(svg.lucide-arrow-right, svg.lucide-chevron-right) {
+  animation: icon-nudge-right 0.5s ease-out;
+}
+:is(button, a):hover svg.lucide-arrow-up {
+  animation: icon-nudge-up 0.5s ease-out;
+}
+:is(button, a):hover svg.lucide-chevron-down {
+  animation: icon-nudge-down 0.5s ease-out;
+}
+:is(button, a):hover svg.lucide-sun,
+:is(button, a):hover svg.lucide-moon {
+  animation: icon-spin-turn 0.6s ease-in-out;
+}
+:is(button, a):hover svg.lucide-ellipsis {
+  animation: icon-dots 0.5s ease-in-out;
+}
+
+/* People who ask for less motion get none: no shimmer, no caret blink, no fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

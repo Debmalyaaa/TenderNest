@@ -1,0 +1,129 @@
+{
+  "client": "Axis Bank",
+  "client_aliases": ["Axis Bank", "Axis"],
+  "industry": "banking",
+  "date": "2024-02-15",
+  "approver": "Priya Sharma (Bid Manager)",
+  "items": [
+    {
+      "section": "A1",
+      "question": "Company profile: who are you, how large are you and what is your banking experience?",
+      "answer": "ABC Technologies is a Pune-based IT services firm established in 2008 with around 4,000 employees. Our banking practice covers application development, managed services and cloud migration. We have delivered these services to leading Indian banks for over 15 years.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "A2",
+      "question": "What project delivery approach do you use?",
+      "answer": "We deliver in agile sprints of two weeks, with a demo and review at the end of each sprint. Run and support activities follow ITIL processes. The client receives a weekly status report and takes part in a monthly steering meeting.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "A3",
+      "question": "Who will work on this project? Describe team composition and how you manage attrition.",
+      "answer": "The team is led by a Delivery Manager and a Technical Architect, supported by workstream leads, developers and testers. A trained bench of engineers is kept ready, so replacements join within 10 working days if someone leaves. Key roles are named in the contract and cannot be changed without the client's approval.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "B1",
+      "question": "When is support available and how are issues escalated?",
+      "answer": "Critical (P1) and high (P2) issues are covered round the clock, every day of the year. Medium and low priority requests are served from 9:00 to 18:00 IST on working days. Issues are escalated from the L1 desk to L2 engineers, to the Delivery Manager and then to the Head of Delivery.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "B2",
+      "question": "Describe the service level agreement you propose, including uptime and response times.",
+      "answer": "We offer 99.9% monthly uptime for managed services. P1 incidents get a first response in 15 minutes and a fix within 4 hours, while P2 incidents get a response in 30 minutes and a fix within 8 hours. Service credits are paid if the targets are missed.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "C1",
+      "question": "What is your backup schedule?",
+      "answer": "Incremental backups run every day and a full backup runs every week. Daily copies are retained for 35 days and monthly full copies are retained for 12 months. We test restoring from backup once every quarter.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "C2",
+      "question": "What are your recovery objectives (RTO and RPO) and DR arrangements?",
+      "answer": "Our recovery time objective is 4 hours and our recovery point objective is 15 minutes. Production data is replicated continuously to a secondary site and a failover test is done twice a year. Test results are shared with the client.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "D1",
+      "question": "Is customer data encrypted? Please describe the methods used.",
+      "answer": "Yes. Data stored on disk and in databases is encrypted using AES-256, and all network traffic uses TLS 1.2 or higher. Keys are held in a hardware-backed key management service and rotated every year. Only a small named team can access the keys, and every access is logged.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "D2",
+      "question": "How is access to our systems and data controlled?",
+      "answer": "We use role-based access with least privilege, and access rights are reviewed each quarter. Multi-factor authentication is required for remote and administrator access, and administrator sessions are recorded. Leavers lose access within 24 hours.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "D3",
+      "question": "Which information security certifications do you have?",
+      "answer": "ABC Technologies is certified to ISO 27001. The certification is audited every year by an independent body. A copy of the certificate is available on request.",
+      "category": "security",
+      "client_specific": false,
+      "superseded": true
+    },
+    {
+      "section": "D4",
+      "question": "In which country and facility will our data be hosted?",
+      "answer": "Customer data is hosted only in Indian data centres, in Mumbai and Pune. It is not moved outside India unless the client gives written approval. This meets the RBI data localisation rules.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "D5",
+      "question": "How do you handle and report security incidents?",
+      "answer": "A security operations team watches our systems 24x7 and follows a written plan for detecting, containing and recovering from incidents. The client is told within 4 hours of confirmation when their data is affected. We provide a root cause report within 5 working days.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "E1",
+      "question": "How will you transition the service and onboard your team?",
+      "answer": "We plan an 8-week transition with discovery, knowledge transfer, shadow support and reverse shadow stages. Each application gets a runbook, and a go-live readiness review is held before we take over. The aim is a hand-over without any service interruption.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "E2",
+      "question": "Can you share references from comparable clients?",
+      "answer": "Yes, we can share references from banking clients where we ran similar modernisation and support programs. Calls are organised with the client's consent once the shortlisting stage is complete. Contact details are provided on request.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "F1",
+      "question": "Please provide the price for the proposed solution, including annual cost and unit rates.",
+      "answer": "Our offer for Axis Bank is a fixed price of INR 4.2 crore for the first year, with change requests charged at INR 2,200 per hour for architects, INR 1,400 per hour for senior engineers and INR 900 per hour for engineers. The prices do not include GST and are valid for 60 days.",
+      "category": "pricing",
+      "client_specific": true
+    },
+    {
+      "section": "F2",
+      "question": "State the contract terms for liability, indemnity and termination.",
+      "answer": "Our liability under the Axis Bank contract is limited to 100% of the annual contract fee, with a higher cap of 150% for data breach claims. We indemnify the client against third-party intellectual property claims. Either party may terminate with 90 days' written notice.",
+      "category": "legal",
+      "client_specific": true
+    },
+    {
+      "section": "F3",
+      "question": "Will you guarantee a dedicated on-site team at our Mumbai office for the full contract period?",
+      "answer": "We can place a dedicated on-site team in Mumbai for the full contract period, with team size and working hours to be agreed in the contract. This is a new commitment that must be approved by the Head of Delivery before it is confirmed.",
+      "category": "new_commitment",
+      "client_specific": false
+    }
+  ]
+}

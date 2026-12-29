@@ -1,0 +1,27 @@
+{
+  "title": "Standard SLA",
+  "category": "general",
+  "date": "2025-06-01",
+  "sections": [
+    {
+      "heading": "Availability",
+      "text": "Managed services are committed to 99.9% availability, measured every month. Planned maintenance agreed with the client is not counted as downtime."
+    },
+    {
+      "heading": "Priority 1 and Priority 2 incidents",
+      "text": "For Priority 1 incidents we respond within 15 minutes and resolve within 4 hours. For Priority 2 incidents we respond within 30 minutes and resolve within 8 hours. Both are supported 24x7x365."
+    },
+    {
+      "heading": "Priority 3 and Priority 4 requests",
+      "text": "Priority 3 requests get a response within 4 hours and a resolution within 3 working days. Priority 4 requests get a response within 1 working day and are planned with the client. These are handled from 9:00 to 18:00 IST on working days."
+    },
+    {
+      "heading": "Escalation",
+      "text": "Escalation moves from the L1 support desk to L2 engineers, then to the Delivery Manager, and finally to the Head of Delivery. Each level has a defined time limit before the next level is involved."
+    },
+    {
+      "heading": "Service credits",
+      "text": "When a service level is missed in a month, a service credit is applied to the next invoice as set out in the SLA schedule. Credits are capped at 10% of the monthly fee."
+    }
+  ]
+}

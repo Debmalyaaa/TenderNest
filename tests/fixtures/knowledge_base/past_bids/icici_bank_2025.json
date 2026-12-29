@@ -1,0 +1,128 @@
+{
+  "client": "ICICI Bank",
+  "client_aliases": ["ICICI Bank", "ICICI"],
+  "industry": "banking",
+  "date": "2025-03-10",
+  "approver": "Priya Sharma (Bid Manager)",
+  "items": [
+    {
+      "section": "1.1",
+      "question": "Provide a brief overview of your company, its size and its experience in banking IT services.",
+      "answer": "ABC Technologies is an IT services company founded in 2008 and headquartered in Pune, with about 4,200 employees across Pune, Bengaluru, Chennai and Mumbai. We have delivered application development, managed services and cloud migration for banks and financial institutions for more than 15 years. We have supported ICICI Bank programs since 2019.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "2.1",
+      "question": "Describe the delivery methodology you will follow for this engagement.",
+      "answer": "We follow an agile delivery model with two-week sprints, a sprint review with the client after every sprint, and a release plan agreed at the start. Operations work follows ITIL practices for incident, change and problem management. A weekly status report and a monthly steering committee keep the client informed of progress and risks.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "2.3",
+      "question": "Describe the proposed team structure, roles and staffing model.",
+      "answer": "Each engagement has a Delivery Manager, a Technical Architect, team leads for each workstream, and developers and testers sized to the scope. The Delivery Manager is the single point of accountability and stays on the account for the full contract. We keep a bench of trained engineers so that any leave or attrition is covered within 10 working days.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "3.1",
+      "question": "What are your support hours and escalation matrix?",
+      "answer": "Priority 1 and Priority 2 incidents are supported 24x7x365. Priority 3 and Priority 4 requests are handled from 9:00 to 18:00 IST on working days. Escalation moves from the L1 support desk to L2 engineers, then to the Delivery Manager, and finally to the Head of Delivery, with defined time limits at each level.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "3.2",
+      "question": "What service levels (SLAs) do you offer for availability and incident response?",
+      "answer": "We commit to 99.9% monthly availability for managed services. For Priority 1 incidents we respond within 15 minutes and resolve within 4 hours; for Priority 2 we respond within 30 minutes and resolve within 8 hours. Service credits apply when these targets are missed, as defined in the SLA schedule.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "4.1",
+      "question": "How frequently is data backed up, and how long are backups retained?",
+      "answer": "We take daily incremental backups and a full backup every week. Daily backups are kept for 35 days and monthly full backups for 12 months. Backup jobs are monitored and a restore test is performed every quarter.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "4.2",
+      "question": "State your disaster recovery plan, including the recovery time objective (RTO) and recovery point objective (RPO).",
+      "answer": "Our disaster recovery design provides an RTO of 4 hours and an RPO of 15 minutes. Data is replicated continuously to a secondary site, and failover is tested twice a year. We run a joint DR drill each quarter with the ICICI technology team to confirm that the plan works for their applications.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "5.1",
+      "question": "How do you encrypt customer data at rest and in transit?",
+      "answer": "Data at rest is encrypted with AES-256 and data in transit is protected with TLS 1.2 or higher. Encryption keys are stored in a hardware-backed key management service and rotated every 12 months. Access to keys is limited to a small named group and every use is logged.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "5.2",
+      "question": "Explain your access control and identity management practices.",
+      "answer": "Access is granted on a least-privilege basis through role-based access control and reviewed every quarter. Multi-factor authentication is mandatory for all remote and privileged access. Privileged sessions are recorded, and access is removed within 24 hours when a person leaves the project.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "5.3",
+      "question": "List the security and quality certifications your organisation holds.",
+      "answer": "ABC Technologies holds ISO 27001 and SOC 2 Type II certifications. Both are audited every year by independent external auditors. The current certificates and audit summaries can be shared under NDA.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "5.4",
+      "question": "Where will our data be stored and processed? Confirm data residency.",
+      "answer": "All customer data is stored and processed in data centres located in India, in Mumbai and Pune. Data is not transferred outside India without the client's written approval. This setup supports the RBI data localisation requirements for payment and banking data.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "5.5",
+      "question": "Describe your security incident response process.",
+      "answer": "Our security operations team monitors systems 24x7 and follows a documented incident response plan with detection, containment, investigation and recovery steps. We notify the client within 4 hours of confirming an incident that affects their data. A written root cause report is delivered within 5 working days.",
+      "category": "security",
+      "client_specific": false
+    },
+    {
+      "section": "6.1",
+      "question": "Describe your transition and onboarding plan for taking over the services.",
+      "answer": "Transition takes about 8 weeks in four stages: discovery, knowledge transfer, shadow support and reverse shadow, where the outgoing team observes us. We prepared a runbook for each application and run a formal go-live readiness review. For ICICI Bank we completed a similar transition for a card operations platform without any service interruption.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "7.1",
+      "question": "Provide customer references for similar projects.",
+      "answer": "We can provide references from three banking clients for core system modernisation, digital channels and managed services. Reference calls are arranged by the Bid Manager after the shortlisting stage and with the client's consent. Details of the contacts are shared on request.",
+      "category": "general",
+      "client_specific": false
+    },
+    {
+      "section": "8.1",
+      "question": "Provide your commercial proposal with the rate card and total contract value.",
+      "answer": "The proposal for ICICI Bank is a fixed price of INR 4.8 crore for the first year, plus a time and material rate card for change requests. The rate card is INR 2,400 per hour for architects, INR 1,500 per hour for senior engineers and INR 950 per hour for engineers. Prices exclude GST and are valid for 90 days.",
+      "category": "pricing",
+      "client_specific": true
+    },
+    {
+      "section": "9.1",
+      "question": "Please state your limitation of liability and indemnity terms.",
+      "answer": "As agreed with ICICI Bank, our total liability is capped at 100% of the annual contract value, except for data breach and intellectual property claims, which are capped at 200%. We provide indemnity for third-party intellectual property claims. Indirect and consequential losses are excluded.",
+      "category": "legal",
+      "client_specific": true
+    },
+    {
+      "section": "10.1",
+      "question": "Explain how your solution integrates with our core banking system.",
+      "answer": "Our solution is integrated with ICICI's Finacle core banking platform through the bank's API gateway and message queues. The integration was built, tested and certified together with the ICICI architecture team. It supports real-time account inquiry and batch file exchange.",
+      "category": "general",
+      "client_specific": true
+    }
+  ]
+}

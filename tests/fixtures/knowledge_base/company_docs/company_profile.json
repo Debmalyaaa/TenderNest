@@ -1,0 +1,27 @@
+{
+  "title": "Company Profile",
+  "category": "general",
+  "date": "2025-06-01",
+  "sections": [
+    {
+      "heading": "About ABC Technologies",
+      "text": "ABC Technologies is an IT services company founded in 2008 and headquartered in Pune. We have about 4,200 employees and offices in Pune, Bengaluru, Chennai and Mumbai."
+    },
+    {
+      "heading": "Services",
+      "text": "We offer application development, managed services, cloud migration, data engineering and quality assurance services."
+    },
+    {
+      "heading": "Industries",
+      "text": "Our main industries are banking and financial services, retail and e-commerce, insurance and manufacturing. Our banking practice has served leading Indian banks for more than 15 years."
+    },
+    {
+      "heading": "Certifications",
+      "text": "We hold ISO 27001 and SOC 2 Type II certifications for our information security management."
+    },
+    {
+      "heading": "Customer references",
+      "text": "References are available from banking, retail and insurance clients. Reference calls are arranged by the Bid Manager after shortlisting and with the client's consent."
+    }
+  ]
+}

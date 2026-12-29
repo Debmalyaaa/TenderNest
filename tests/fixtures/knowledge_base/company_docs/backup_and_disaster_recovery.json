@@ -1,0 +1,27 @@
+{
+  "title": "Backup and Disaster Recovery",
+  "category": "general",
+  "date": "2025-06-01",
+  "sections": [
+    {
+      "heading": "Backup schedule",
+      "text": "Incremental backups run every day and a full backup runs every week. Daily backups are kept for 35 days and monthly full backups are kept for 12 months."
+    },
+    {
+      "heading": "Backup testing",
+      "text": "Backup jobs are monitored every day. A restore test is carried out every quarter and the result is recorded and available to clients on request."
+    },
+    {
+      "heading": "Recovery objectives",
+      "text": "Our standard recovery time objective (RTO) is 4 hours and our recovery point objective (RPO) is 15 minutes."
+    },
+    {
+      "heading": "Replication and failover",
+      "text": "Production data is replicated continuously to a secondary site. Failover to the secondary site is tested twice a year and the findings are shared with the client."
+    },
+    {
+      "heading": "Disaster recovery drills",
+      "text": "On request we run a joint disaster recovery drill with the client every quarter. Drills are planned outside peak business periods to avoid disruption."
+    }
+  ]
+}

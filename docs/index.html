@@ -1,0 +1,216 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>TenderNest · Proposal workspace</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#163d35;background:#f5f6f0;font:15px/1.55 system-ui,sans-serif;--green:#135646;--line:#d6dfd7}
+body,h1,h2,p{margin:0}
+nav,main,footer{max-width:1110px;margin:auto;padding:0 5%}
+header{background:#113d34;color:white}
+nav,.row,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{min-height:76px}
+strong{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.8px}
+a{color:inherit;text-underline-offset:4px;font-size:14px}
+main{padding-block:44px}
+h1{font:normal clamp(36px,5vw,56px)/1.13 Georgia,serif;letter-spacing:-1.6px;margin:8px 0}
+p,small,footer{color:#51655f}
+.eyebrow,.tag{font:bold 11px/1.5 system-ui;letter-spacing:1.6px;text-transform:uppercase}
+.eyebrow{color:#477561}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}
+section,article{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 4px 12px #173a3105;min-width:0}
+h2{font-size:20px;letter-spacing:-.6px}
+label{display:block;font-size:13px;font-weight:600;margin:15px 0 6px}
+button,input,textarea{font:inherit;border:1px solid #c0cec7;border-radius:8px;background:white;color:inherit;padding:10px 13px}
+button{font-weight:600;font-size:14px;cursor:pointer}
+button:hover{border-color:var(--green);box-shadow:0 2px 6px #163d3522}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+input,textarea{display:block;width:100%;resize:vertical;background:#fafbf8;min-height:44px}
+textarea{margin-bottom:14px}
+:focus-visible{outline:3px solid #b3be4f;outline-offset:2px}
+#library{margin-top:16px;max-height:240px;overflow:auto}
+details{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+summary{font-weight:600;cursor:pointer}
+details p{margin:6px 0;white-space:pre-wrap}
+.tag{background:#e8f1e9;padding:5px 10px;border-radius:8px;letter-spacing:.6px}
+.warn{background:#fff1d3;color:#804503}
+article{margin-top:14px;overflow-wrap:anywhere}
+h3{margin:12px 0 8px;font-size:18px}
+footer{border-top:1px solid var(--line);padding-block:18px 36px;font-size:13px}
+#notice{color:#775108;margin-top:12px}
+#empty{padding:30px;text-align:center;border:1px dashed #b3c6bb;border-radius:14px;margin-top:16px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding-block:26px}section,article{padding:17px}nav{min-height:64px}}
+</style>
+</head>
+<body>
+<header><nav><strong><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#d5ec85" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 18 4l15 8-15 8zM3 19l15 8 15-8M3 26l15 8 15-8"/></svg>TenderNest</strong><a href="https://github.com/Debmalyaaa/TenderNest">Full source ↗</a></nav></header>
+<main>
+<div class="eyebrow">Browser edition / RFP responses</div>
+<div class="row"><h1>Proposal workspace</h1><button id="sample">Try sample data ↗</button></div>
+<p>Match questions by keyword and review each draft. Export before leaving this page.</p>
+<p id="notice" role="status"></p>
+<div class="grid">
+<section>
+<div class="row"><h2>Answer library</h2><span class="tag" id="count"></span></div>
+<form id="add">
+<label for="source">Source title or topic</label><input id="source" placeholder="Support policy, section 4" required maxlength="160">
+<label for="answer">Approved text</label><textarea id="answer" rows="3" placeholder="Our support team is available…" required></textarea>
+<button>Add to library</button>
+</form>
+<div id="library"></div>
+</section>
+<section>
+<h2>RFP questions</h2>
+<label for="questions">Paste one question per line</label>
+<textarea id="questions" rows="8" placeholder="What are your support hours?&#10;How do you encrypt customer data?"></textarea>
+<div class="row"><button class="primary" id="match">Match answers →</button><small>Exact keyword overlap</small></div>
+</section>
+</div>
+<div class="row"><h2 id="progress" tabindex="-1">Review drafts</h2><button id="export" class="primary" disabled>Export approved CSV ↓</button></div>
+<div id="results"></div>
+</main>
+<footer><span id="storage">Saved in this browser. Your text stays on this device.</span><button id="clear">Clear workspace</button></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const blank=()=>({library:[],questions:'',drafts:[]});
+let state=blank();
+const local=['localhost','127.0.0.1'].includes(location.hostname);
+const key='tendernest.workspace.v1';
+const statusText=local?'Saved in this browser on this device.':'Temporary workspace. Export before refreshing or closing this page.';
+el('storage').textContent=statusText;
+const validEntry=e=>e&&typeof e.source==='string'&&typeof e.answer==='string';
+if(local)try{
+  const data=JSON.parse(localStorage.getItem(key));
+  if(data&&typeof data.questions==='string'&&Array.isArray(data.library)&&data.library.every(validEntry)&&
+    Array.isArray(data.drafts)&&data.drafts.every(d=>validEntry(d)&&typeof d.question==='string'&&
+    ['approved','tie','sensitive'].every(k=>typeof d[k]==='boolean')))state=data;
+}catch{el('storage').textContent='Storage unavailable. Changes may be lost on refresh.'}
+function save(){
+  if(!local)return;
+  try{
+    if(state.library.length||state.questions||state.drafts.length)localStorage.setItem(key,JSON.stringify(state));
+    else localStorage.removeItem(key);
+    el('storage').textContent=statusText;
+  }catch{el('storage').textContent='Could not save. Export your work before leaving.'}
+}
+const ignore=new Set('what when which where who with from your their does that they this have will must are you our for the how and can about please provide describe any each into tell explain'.split(' '));
+function words(text){
+  return new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>w.length>1&&!ignore.has(w)).map(w=>w.length>4?w.replace(/s$/,''):w))
+}
+function match(question,library){
+  const terms=words(question);
+  let best=0,source='',answer='',tie=false;
+  for(const entry of library){
+    const keys=words(entry.source+' '+entry.answer);
+    const score=[...terms].filter(w=>keys.has(w)).length;
+    if(score>best){best=score;source=entry.source;answer=entry.answer;tie=false}
+    else if(score===best&&score>0)tie=true;
+  }
+  if(tie){answer='';source=''}
+  const sensitive=/pric|cost|discount|fees?\b|legal|laws?\b|contract|liabil|indemn|warrant|security|secur[eity]|privacy|personal data|encrypt|certif|complian|gdpr|penalt|\bsla\b|guarantee/i.test([question,source,answer].join(' '));
+  return {question,source,answer,sensitive,tie,approved:false};
+}
+function drafts(){
+  return state.questions.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(q=>match(q,state.library));
+}
+function element(tag,text,cls){
+  const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;
+}
+function progress(){
+  const n=state.drafts.filter(d=>d.approved).length;
+  el('progress').textContent=state.drafts.length?'Review drafts · '+n+'/'+state.drafts.length+' approved':'Review drafts';
+  el('export').disabled=!n;
+}
+function render(){
+  el('questions').value=state.questions;
+  el('count').textContent=state.library.length+' saved';
+  el('library').replaceChildren();
+  state.library.forEach((entry,i)=>{
+    const item=element('details',''),remove=element('button','Remove');
+    remove.onclick=()=>{
+      if(!confirm('Remove this library entry? Existing drafts retain their saved citations.'))return;
+      state.library.splice(i,1);save();render();
+    };
+    item.append(element('summary',entry.source),element('p',entry.answer),remove);
+    el('library').append(item);
+  });
+  progress();
+  el('results').replaceChildren();
+  if(!state.drafts.length){
+    const empty=element('p','Your drafts and source references will appear here.');
+    empty.id='empty';el('results').append(empty);
+  }
+  state.drafts.forEach((d,i)=>{
+    const card=element('article',''),line=element('div','','row');
+    line.append(element('span','Question '+(i+1),'eyebrow'));
+    if(d.sensitive)line.append(element('span','Sensitive · check terms','tag warn'));
+    const input=element('textarea',''),button=element('button','');
+    input.rows=3;input.value=d.answer;input.placeholder='Write an answer for review';
+    input.setAttribute('aria-label','Response '+(i+1));
+    function update(){
+      button.disabled=!d.answer.trim();
+      button.textContent=d.approved?'✓ Approved · Undo':d.sensitive?'I checked the terms · Approve':'Approve response';
+      button.className=d.approved?'primary':'';
+      progress();save();
+    }
+    input.oninput=()=>{d.answer=input.value;d.edited=true;d.approved=false;update()};
+    button.onclick=()=>{d.approved=!d.approved;update()};
+    button.disabled=!d.answer.trim();
+    button.textContent=d.approved?'✓ Approved · Undo':d.sensitive?'I checked the terms · Approve':'Approve response';
+    button.className=d.approved?'primary':'';
+    const citation=d.source?'Matched source · '+d.source:d.tie?'Multiple equal matches. Check the library and write a response.':'No matching source. Write a response or add a library entry.';
+    card.append(line,element('h3',d.question),element('p',citation),element('br',''),input,button);
+    el('results').append(card);
+  });
+}
+el('add').onsubmit=e=>{
+  e.preventDefault();
+  const source=el('source').value.trim(),answer=el('answer').value.trim();
+  if(!source||!answer){el('notice').textContent='Enter a source and an answer.';return}
+  if(state.library.some(e=>e.source===source&&e.answer===answer)){el('notice').textContent='Already in your library.';return}
+  state.library.unshift({source,answer});e.target.reset();save();render();
+  el('notice').textContent=state.drafts.length?'Library updated. Match again to refresh drafts.':'';
+};
+el('questions').oninput=e=>{state.questions=e.target.value;save()};
+el('match').onclick=()=>{
+  if(!state.questions.trim()){el('questions').focus();return}
+  if(state.drafts.length&&!confirm('Replace existing drafts, edits and approvals?'))return;
+  state.drafts=drafts();save();render();el('notice').textContent='';el('progress').focus();
+};
+function replaceWorkspace(){
+  return !(state.library.length||state.questions||state.drafts.length||el('answer').value||el('source').value)||confirm('Replace all library entries, questions and drafts?');
+}
+el('sample').onclick=()=>{
+  if(!replaceWorkspace())return;
+  state={library:[
+    {source:'Example · Support policy §2',answer:'Our support hours are Monday to Friday, 09:00–18:00 UTC.'},
+    {source:'Example · Security handbook §5',answer:'We encrypt customer data at rest using AES-256.'}],
+    questions:'What are your support hours?\nHow do you encrypt customer data?\nDo you offer volume discounts?'};
+  state.drafts=drafts();el('add').reset();save();render();el('notice').textContent='Fictional sample loaded. Verify all answers before use.';
+};
+el('clear').onclick=()=>{
+  if(!replaceWorkspace())return;
+  state=blank();el('add').reset();save();render();el('notice').textContent='';
+};
+function csvCell(s){
+  s=String(s??"");
+  if(/^\s*[=+@-]/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}
+el('export').onclick=()=>{
+  const rows=[['Question','Approved response','Original match','Sensitive','Edited']];
+  for(const d of state.drafts)if(d.approved)rows.push([d.question,d.answer,d.source,d.sensitive?'Yes':'No',d.edited?'Yes':'No']);
+  const csv=rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const link=element('a','');link.download='TenderNest-approved.csv';
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+render();
+</script>
+</body>
+</html>
