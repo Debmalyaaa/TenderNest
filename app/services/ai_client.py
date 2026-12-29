@@ -1,5 +1,8 @@
 """The only file that creates AI models. Everything else calls these functions."""
 import logging
+from functools import lru_cache
+
+from langchain_core.embeddings import Embeddings
 
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.outputs import LLMResult
@@ -89,9 +92,30 @@ def get_chat_model(fast: bool = False) -> ChatOpenAI | ChatGoogleGenerativeAI:
     )
 
 
-def get_embeddings() -> OpenAIEmbeddings:
+class LocalMiniLM(Embeddings):
+    """Use Chroma's CPU model without sending document vectors to a provider."""
+
+    def __init__(self):
+        from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+        self.model = DefaultEmbeddingFunction()
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return [vector.tolist() for vector in self.model(texts)] if texts else []
+
+    def embed_query(self, text: str) -> list[float]:
+        return self.embed_documents([text])[0]
+
+
+@lru_cache(maxsize=1)
+def _local_embeddings() -> LocalMiniLM:
+    return LocalMiniLM()
+
+
+def get_embeddings() -> Embeddings:
     """Return the embedding model that turns text into numbers for search."""
     settings = get_settings()
+    if settings.embedding_model == "local/minilm":
+        return _local_embeddings()
     if settings.embedding_key == "":
         raise RuntimeError("EMBEDDING_KEY (or AI_KEY) is not set in .env")
     if settings.embedding_base_url == "":

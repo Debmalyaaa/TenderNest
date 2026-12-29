@@ -1,6 +1,6 @@
 """Reads .env once and exposes it as a simple Settings object."""
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -82,14 +82,14 @@ class Settings:
     embedding_base_url: str
     embedding_key: str
     database_url: str
-    cors_origins: list[str]
-    cors_origin_regex: str | None
     ai_max_concurrency: int
     embedding_batch_size: int
     enable_llm_cache: bool
     classifier_confidence_threshold: float
     min_match_score: float
     reuse_match_score: float
+    cors_origins: list[str] = field(default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"])
+    cors_origin_regex: str | None = None
 
     @property
     def ai_configured(self) -> bool:
