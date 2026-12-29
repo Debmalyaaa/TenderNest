@@ -23,9 +23,6 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <UploadRfpDialog />
-            <a href="/workspace.html" className="text-sm font-medium underline underline-offset-4">
-              Work without an API key
-            </a>
             <Link
               href="/knowledge-base"
               className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium transition-colors duration-200 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
