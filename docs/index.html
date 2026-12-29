@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>TenderNest · Proposal workspace</title>
 <style>
 *{box-sizing:border-box}
@@ -57,6 +57,9 @@ footer{border-top:1px solid var(--line);padding-block:18px 36px;font-size:13px}
 <section>
 <div class="row"><h2>Answer library</h2><span class="tag" id="count"></span></div>
 <form id="add">
+<label for="answer-file">Import PDF or Word (.docx)</label>
+<input id="answer-file" type="file" accept=".pdf,.docx">
+<small id="answer-status" role="status">Text documents up to 10 MB. Review the extracted text.</small>
 <label for="source">Source title or topic</label><input id="source" placeholder="Support policy, section 4" required maxlength="160">
 <label for="answer">Approved text</label><textarea id="answer" rows="3" placeholder="Our support team is available…" required></textarea>
 <button>Add to library</button>
@@ -65,6 +68,9 @@ footer{border-top:1px solid var(--line);padding-block:18px 36px;font-size:13px}
 </section>
 <section>
 <h2>RFP questions</h2>
+<label for="questions-file">Import PDF or Word (.docx)</label>
+<input id="questions-file" type="file" accept=".pdf,.docx">
+<small id="questions-status" role="status">Text documents up to 10 MB. Review the extracted text.</small>
 <label for="questions">Paste one question per line</label>
 <textarea id="questions" rows="8" placeholder="What are your support hours?&#10;How do you encrypt customer data?"></textarea>
 <div class="row"><button class="primary" id="match">Match answers →</button><small>Exact keyword overlap</small></div>
@@ -197,6 +203,70 @@ el('clear').onclick=()=>{
   if(!replaceWorkspace())return;
   state=blank();el('add').reset();save();render();el('notice').textContent='';
 };
+
+async function extractText(file){
+  if(file.size>10*1024*1024)throw Error('Choose a file under 10 MB.');
+  const data=new Uint8Array(await file.arrayBuffer());
+  const lines=[];
+  if(/\.docx$/i.test(file.name)){
+    const {unzipSync}=await import('./vendor/fflate.js');
+    const path='word/document.xml';
+    const xml=unzipSync(data,{filter:f=>f.name===path&&f.originalSize<=12000000})[path];
+    if(!xml)throw Error('Unable to read the Word document. Try a smaller .docx file.');
+    const doc=new DOMParser().parseFromString(new TextDecoder().decode(xml),'application/xml');
+    for(const p of doc.getElementsByTagNameNS('*','p')){
+      lines.push(Array.from(p.getElementsByTagNameNS('*','t'),n=>n.textContent).join(''));
+    }
+  }else if(/\.pdf$/i.test(file.name)){
+    const pdf=await import('./vendor/pdf.js');
+    pdf.GlobalWorkerOptions.workerSrc='./vendor/pdf.worker.js';
+    const task=pdf.getDocument({data,isEvalSupported:false,useWorkerFetch:false});
+    try{
+      const doc=await task.promise;
+      if(doc.numPages>150)throw Error('Choose a PDF with at most 150 pages.');
+      for(let i=1;i<=doc.numPages;i++){
+        const page=await doc.getPage(i);
+        let line='';
+        for(const item of (await page.getTextContent()).items){
+          if(!('str' in item))continue;
+          line+=item.str;
+          if(item.hasEOL){lines.push(line);line=''}
+        }
+        lines.push(line);
+        page.cleanup();
+      }
+    }finally{await task.destroy()}
+  }else throw Error('Choose PDF or Word (.docx).');
+  const text=lines.map(l=>l.trim()).filter(Boolean).join('\n');
+  if(!text)throw Error('No text found. Scans require OCR first.');
+  if(text.length>250000)throw Error('Split this document into smaller sections.');
+  return text;
+}
+for(const target of ['questions','answer']){
+  const picker=el(target+'-file'),msg=el(target+'-status');
+  picker.onchange=async()=>{
+    const file=picker.files[0];
+    if(!file)return;
+    picker.disabled=true;
+    msg.textContent='Reading on this device?';
+    try{
+      const text=await extractText(file);
+      if((el(target).value||(target==='answer'&&el('source').value))&&!confirm('Replace the current text with this document?')){
+        msg.textContent='Import cancelled.';return;
+      }
+      el(target).value=text;
+      if(target==='questions'){
+        state.questions=text;save();
+        msg.textContent='Remove headings and join wrapped lines so each question occupies one line. Match again to update drafts.';
+      }else{
+        el('source').value=file.name.slice(0,160);
+        msg.textContent='Keep one approved answer or excerpt, then add it to your library.';
+      }
+    }catch(e){
+      msg.textContent=/^(Choose |No text|Split |Unable to read)/.test(e.message)?e.message:'Import failed. Try an unlocked PDF or .docx with selectable text.';
+    }finally{picker.value='';picker.disabled=false}
+  };
+}
 function csvCell(s){
   s=String(s??"");
   if(/^\s*[=+@-]/.test(s))s="'"+s;
