@@ -1,6 +1,6 @@
 # TenderNest frontend
 
-[Open the dashboard](https://tender-nest.vercel.app/) ? [Backend setup](../README.md#getting-started)
+[Open the dashboard](https://tender-nest.vercel.app/) · [Backend setup](../README.md#getting-started)
 
 The dashboard uses Next.js, React and TypeScript. It connects to FastAPI for document imports, source matching, chat, review and export.
 

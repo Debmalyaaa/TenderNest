@@ -10,7 +10,7 @@
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white">
 </p>
 
-[**Open TenderNest**](https://tender-nest.vercel.app/) ? [API health](https://tendernest-api.onrender.com/health) ? [Sample RFP](sample_data/rfps/quick_test_rfp.pdf)
+[**Open TenderNest**](https://tender-nest.vercel.app/) · [API health](https://tendernest-api.onrender.com/health) · [Sample RFP](sample_data/rfps/quick_test_rfp.pdf)
 
 TenderNest helps proposal teams answer requests for proposals (RFPs). Upload a PDF or Word document, compare each question with approved answers, and review the cited sources before exporting to Word or Excel. Pricing, legal and security questions go to a human reviewer.
 
