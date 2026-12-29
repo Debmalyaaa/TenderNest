@@ -1,7 +1,9 @@
 """Database connection, session factory and table creation."""
+from pathlib import Path
 from typing import Iterator
 
 from sqlalchemy import create_engine, event
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.config import DATA_DIR, get_settings
@@ -9,8 +11,20 @@ from app.config import DATA_DIR, get_settings
 database_url = get_settings().database_url
 is_sqlite = database_url.startswith("sqlite")
 
+
+def ensure_sqlite_dir() -> None:
+    """Create the parent folder for file-based SQLite databases if missing."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if not is_sqlite:
+        return
+    db_file = make_url(database_url).database
+    if db_file and db_file != ":memory:":
+        Path(db_file).parent.mkdir(parents=True, exist_ok=True)
+
+
 connect_args = {}
 if is_sqlite:
+    ensure_sqlite_dir()
     # FastAPI handles requests on different threads; SQLite blocks that by default.
     # timeout=30: wait up to 30 s for another writer instead of failing at once.
     connect_args = {"check_same_thread": False, "timeout": 30}
@@ -40,8 +54,8 @@ def create_tables() -> None:
     # Import the models so Base knows about every table before creating them.
     import app.models  # noqa: F401
 
-    # The default SQLite file lives in data/, which may not exist yet.
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    # Ensure the database folder exists even if wiped on an ephemeral host.
+    ensure_sqlite_dir()
     Base.metadata.create_all(bind=engine)
 
 

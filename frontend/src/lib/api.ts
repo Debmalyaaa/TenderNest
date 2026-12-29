@@ -15,7 +15,7 @@ import type {
   UsageSummary,
 } from "@/lib/types";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
 
 // An error that remembers the HTTP status, so screens can react to 404 or 503.
 export class ApiError extends Error {

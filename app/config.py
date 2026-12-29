@@ -64,6 +64,14 @@ def read_bool(name: str, default: bool) -> bool:
     return text.lower() in ["true", "1", "yes"]
 
 
+def read_csv_list(name: str, default: list[str]) -> list[str]:
+    """Return a comma-separated env var as a cleaned list, or default when empty."""
+    text = read_text(name)
+    if text == "":
+        return default
+    return [item.strip().rstrip("/") for item in text.split(",") if item.strip() != ""]
+
+
 @dataclass
 class Settings:
     ai_key: str
@@ -74,6 +82,8 @@ class Settings:
     embedding_base_url: str
     embedding_key: str
     database_url: str
+    cors_origins: list[str]
+    cors_origin_regex: str | None
     ai_max_concurrency: int
     embedding_batch_size: int
     enable_llm_cache: bool
@@ -111,6 +121,8 @@ def get_settings() -> Settings:
         embedding_base_url=read_text("EMBEDDING_BASE_URL", base_url),
         embedding_key=read_text("EMBEDDING_KEY", ai_key),
         database_url=read_text("DATABASE_URL", f"sqlite:///{APP_DB_PATH}"),
+        cors_origins=read_csv_list("CORS_ORIGINS", ["http://localhost:3000", "http://127.0.0.1:3000"]),
+        cors_origin_regex=read_text("CORS_ORIGIN_REGEX") or None,
         ai_max_concurrency=read_int("AI_MAX_CONCURRENCY", 3),
         embedding_batch_size=read_int("EMBEDDING_BATCH_SIZE", 20),
         enable_llm_cache=read_bool("ENABLE_LLM_CACHE", True),

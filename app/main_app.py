@@ -5,7 +5,7 @@ from typing import AsyncIterator
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import CHROMA_DIR, DATA_DIR, EXPORTS_DIR, UPLOADS_DIR
+from app.config import CHROMA_DIR, DATA_DIR, EXPORTS_DIR, UPLOADS_DIR, get_settings
 from app.database import create_tables
 from app.routers import chat, export, health, knowledge_base, questions, rfps, sources, usage
 from app.services.ai_client import setup_llm_cache
@@ -27,10 +27,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="TenderNest API", lifespan=lifespan)
 
-# Only the Next.js frontend is allowed to call the API from a browser.
+# Allow local dev and any deployed frontend origins configured via env vars.
+_settings = get_settings()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=_settings.cors_origins,
+    allow_origin_regex=_settings.cors_origin_regex,
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -24,6 +24,7 @@ def get_vector_store(embeddings: Embeddings | None = None, persist_directory: Pa
         embeddings = get_embeddings()
     if persist_directory is None:
         persist_directory = CHROMA_DIR
+    persist_directory.mkdir(parents=True, exist_ok=True)
 
     return Chroma(
         collection_name=COLLECTION_NAME,

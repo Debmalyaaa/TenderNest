@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: tendernest-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main_app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      # Chat model (enter real values in the Render dashboard)
+      - key: AI_KEY
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_MODEL_FAST
+        sync: false
+      # Embeddings (leave blank to fall back to BASE_URL / AI_KEY where supported)
+      - key: EMBEDDING_MODEL
+        sync: false
+      - key: EMBEDDING_BASE_URL
+        sync: false
+      - key: EMBEDDING_KEY
+        sync: false
+      # CORS: set to your Vercel frontend URL (comma-separated for multiple)
+      - key: CORS_ORIGINS
+        sync: false
+      # Optional regex for Vercel preview URLs, e.g. ^https://.*\.vercel\.app$
+      - key: CORS_ORIGIN_REGEX
+        sync: false
+      # Optional database override (empty = sqlite:///data/app.db)
+      - key: DATABASE_URL
+        sync: false
+      # Optional tuning (empty = app defaults)
+      - key: AI_MAX_CONCURRENCY
+        sync: false
+      - key: CLASSIFIER_CONFIDENCE_THRESHOLD
+        sync: false
+      - key: MIN_MATCH_SCORE
+        sync: false
+      - key: REUSE_MATCH_SCORE
+        sync: false
+      - key: EMBEDDING_BATCH_SIZE
+        sync: false
+      - key: ENABLE_LLM_CACHE
+        sync: false
