@@ -10,17 +10,17 @@
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white">
 </p>
 
-TenderNest reads an **RFP** (a client's list of questions), finds every question in it, and drafts answers **only from your library of approved past answers**, showing where each one came from. Pricing, legal, security and unclear questions are never answered by the AI. They go to a person, who reviews them in a chat workspace and exports a clean Word or Excel response.
+[**Open TenderNest**](https://tender-nest.vercel.app/) ? [API health](https://tendernest-api.onrender.com/health) ? [Sample RFP](sample_data/rfps/quick_test_rfp.pdf)
 
-## Live deployment (free tier)
+TenderNest helps proposal teams answer requests for proposals (RFPs). Upload a PDF or Word document, compare each question with approved answers, and review the cited sources before exporting to Word or Excel. Pricing, legal and security questions go to a human reviewer.
 
-- **Frontend (Vercel):** [https://tender-nest.vercel.app/](https://tender-nest.vercel.app/)
-- **Backend API (Render):** [https://tendernest-api.onrender.com](https://tendernest-api.onrender.com) ([health check](https://tendernest-api.onrender.com/health))
-- **Render Blueprint:** [render.yaml](render.yaml) (uses `$PORT`, configures CORS via `CORS_ORIGINS` / `CORS_ORIGIN_REGEX`, and recreates local `data/` folders automatically on restart)
+## Hosted demo
 
-> **Free-tier note:** Render sleeps after ~15 minutes of inactivity (the first request after a break wakes it up in ~30–60 seconds) and wipes local files (`data/` SQLite, Chroma, uploads) on restart/redeploy.
+The Next.js dashboard runs on [Vercel](https://tender-nest.vercel.app/). The FastAPI backend runs on Render using [render.yaml](render.yaml).
 
-TenderNest is a permitted adaptation of software by Amandeep (@AmanTechWiz). The original copyright and third-party notices remain in [LICENSE](LICENSE).
+Use fictional [sample documents](sample_data/knowledge_base/) in the public demo. The backend can take time to wake up, and restarts or redeployments can erase uploads, SQLite records and the Chroma index. Export your work before leaving.
+
+Check [the live API status](https://tendernest-api.onrender.com/health) before testing. The flags report configuration, not successful model calls. If `embeddings_configured` is false, answer matching may be unavailable. The local setup below supports MiniLM for document search.
 
 ## Windows quick start
 
@@ -30,6 +30,7 @@ Run these commands from the project folder with Python 3.12 and Node.js installe
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env  # Fill in the model settings below and save before launching.
 Set-Location frontend
 npm.cmd ci
 npm.cmd run build
@@ -37,22 +38,14 @@ Set-Location ..
 .\Start-TenderNest.cmd
 ```
 
-On later runs double-click Start-TenderNest.cmd. Open [the local workspace](http://127.0.0.1:3000/workspace.html) for keyword matching with browser storage. Use Clear workspace on shared computers. Document processing and AI chat require the provider settings below. Restart after changing .env.
-
-## Why
-
-Most RFP questions have been answered before, but the answers live in old files, often outdated or still naming the previous client. TenderNest does the reuse and leaves the judgment to people:
-
-- **Near-identical question?** The approved answer is reused as it is.
-- **Related question?** The AI adapts approved content, and never invents facts.
-- **Pricing, legal, security, a new commitment, or no good match?** A person decides.
+Open [the local dashboard](http://127.0.0.1:3000/). On later runs, double-click [Start-TenderNest.cmd](Start-TenderNest.cmd). Restart the backend after changing `.env`.
 
 ## Features
 
 - Upload a **PDF or Word** RFP. Questions are found even inside tables.
 - **Classification** with keyword rules first, then an LLM.
 - **RAG retrieval** from a Chroma library of past bids and company documents.
-- **One LangGraph per question** that reuses, drafts, or pauses for a human. Paused questions survive a restart.
+- **One LangGraph per question** that reuses, drafts, or pauses for a human. SQLite stores the review checkpoint while the database is retained.
 - **Approval cards** built with OpenUI: pick a past answer, edit it, write your own, or reject.
 - **Chat assistant** that explains flags, searches the library and rewrites answers.
 - **Export** to Word or Excel, with a plain-language check of anything left to fix.
@@ -98,7 +91,7 @@ flowchart LR
 | Vector store | Chroma |
 | Database | SQLite, SQLAlchemy |
 | Files | PyMuPDF, python-docx, openpyxl |
-| Models | Any OpenAI-compatible chat and embedding endpoint |
+| Models | OpenAI-compatible chat, plus local MiniLM or a compatible embedding endpoint |
 
 ## Getting started
 
@@ -119,10 +112,14 @@ Fill in `.env`. The essentials:
 AI_KEY=<your API key>
 BASE_URL=<your provider's OpenAI-compatible URL>
 AI_MODEL=<chat model>
-EMBEDDING_MODEL=<embedding model>
+EMBEDDING_MODEL=local/minilm
 ```
 
-Every other setting is optional and explained in [.env.example](.env.example). Then:
+MiniLM downloads its model on first use and computes embeddings locally. Chat and document analysis still use your model provider. For hosted embeddings, set `EMBEDDING_MODEL` to the provider model ID. See [.env.example](.env.example) for separate embedding credentials.
+
+Keep API keys in the backend environment. For a hosted deployment, set `NEXT_PUBLIC_API_URL` in Vercel to the Render API origin and `CORS_ORIGINS` in Render to the Vercel origin. Never put credentials in a `NEXT_PUBLIC_` variable.
+
+Start the local API with these commands.
 
 ```bash
 python scripts/smoke_test_ai.py   # check the keys work
@@ -133,7 +130,7 @@ python main.py                    # API on http://127.0.0.1:8000
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -192,8 +189,10 @@ docs/          study guide (concepts.md)
 
 ## Credits
 
+TenderNest is a permitted adaptation of software by Amandeep (@AmanTechWiz). The original copyright and third-party notices remain in [LICENSE](LICENSE).
+
 - Animated counter and AI status line from [Rare UI](https://rareui.com) by Swami Malode (MIT + Commons Clause + Attribution), copied into `frontend/src/components/ui/`.
-- Fonts: Instrument Sans, Bricolage Grotesque and Geist Mono, from Google Fonts (SIL Open Font License).
+- Fonts: Overused Grotesk and Fragment Mono (SIL Open Font License).
 
 
 ## License
