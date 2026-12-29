@@ -14,6 +14,8 @@ TenderNest reads an **RFP** (a client's list of questions), finds every question
 
 [Open the free browser edition](https://debmalyaaa.github.io/TenderNest/) to import PDF or Word (.docx) text and match questions by keyword, review answers and export approved rows as CSV. No key is needed. The public edition keeps work in memory only. Export before refreshing or closing the tab.
 
+The public dashboard uses the local header, theme switch and review preview. Its data stays in the browser. AI, database storage and chat run only in the full app. To refresh the browser bundle after UI changes, run `npm run build` followed by `node scripts/build-browser.mjs` inside `frontend`.
+
 Browser imports use bundled PDF.js 6.5.438 and fflate 0.8.4. See [third-party licenses](docs/vendor/). Review extracted lines before matching. Scans need OCR first.
 
 TenderNest is a permitted adaptation of software by Amandeep (@AmanTechWiz). The original copyright and third-party notices remain in [LICENSE](LICENSE).
